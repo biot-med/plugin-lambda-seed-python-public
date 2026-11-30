@@ -1,6 +1,5 @@
 import requests
-from jose import jwt
-from jose.constants import ALGORITHMS
+import jwt
 from src.constants import (
     GET_PUBLIC_KEY_API_URL,
     JWT_ERROR,
@@ -56,7 +55,7 @@ def check_jwt(token, required_permission=None):
     # This validates the token sent by the notification service
     # jwt.decode automatically handles expiration checking (like JWT.verify in Node.js)
     try:
-        jwt_data = jwt.decode(token, public_key, algorithms=[ALGORITHMS.RS512])
+        jwt_data = jwt.decode(token, public_key, algorithms=["RS512"])
     except Exception:
         raise Exception(JWT_ERROR)
 

@@ -1,3 +1,9 @@
+# Version 1.5.11
+**Release Date**: 2026-11-26
+## Changes
+- SOFT-9953 JWT validation uses `PyJWT` instead of `python-jose` (security scan: `python-jose` has open vulnerabilities with no fixed version). `python-jose`, `ecdsa`, `rsa`, `pyasn1` and `six` are no longer dependencies.
+- SOFT-9953 Bumped `cryptography` to 50.0.2, `urllib3` to 2.8.0 and `idna` to 3.20 (security scan).
+
 # Version 1.5.10
 **Release Date**: 2026-10-28
 ## Changes
