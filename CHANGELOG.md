@@ -1,3 +1,8 @@
+# Version 1.5.12
+**Release Date**: 2026-12-28
+## Changes
+- The handler logs only the event type and the entity ID, not the whole event (it contains the access token and may contain patient data).
+
 # Version 1.5.11
 **Release Date**: 2026-11-26
 ## Changes
