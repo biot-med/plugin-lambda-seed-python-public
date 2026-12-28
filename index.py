@@ -1,19 +1,10 @@
-import json
-
-from src.index import logger, check_request_type, functions_mapper, BIOT_SHOULD_VALIDATE_JWT, create_traceparent
+from src.index import logger, check_request_type, get_event_log_info, functions_mapper, BIOT_SHOULD_VALIDATE_JWT, create_traceparent
 
 
 # This is just an example!
 # The structure of the event can be anything
 
 def handler(event, lambda_context=None):
-    # The following two logs are just for debugging. You should remove them as soon as you can, the token should not be printed to logs.
-    logger.info("At Lambda start, got event: ", event)
-    if event.get("body"):
-        logger.info("At Lambda start, got body: ", json.loads(json.dumps(event['body'])))
-    else:
-        logger.info("At lambda start, got event with no body.")
-
     traceparent = "traceparent-not-set"
 
     # This mapper makes it possible to use all types of the lambdas hooks (notification, interceptors or any other non-specific hooks)
@@ -22,6 +13,9 @@ def handler(event, lambda_context=None):
     # Example: For interceptorPre, you can remove this and at the top of this file add:
     #          import { authenticate, login, extractDataFromEvent, perform, createErrorResponse } from "./src/interceptorPre/index.js"
     request_type = check_request_type(event)
+
+    # Do not log the event itself, it contains the access token and may contain patient data.
+    logger.info("At Lambda start, got event: ", get_event_log_info(event, request_type))
 
     authenticate = functions_mapper[request_type].authenticate
     login = functions_mapper[request_type].login
